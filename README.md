@@ -139,4 +139,4 @@ The scans always check for host paths, account-number-shaped digits, key shapes 
 
 Phone photos carry GPS in their exif. Original photos never leave the machine and are never committed. Everything in `docs/` is built from exif-free crops and renders, and `scripts/archive.sh` refuses to upload any image that still has exif.
 
-infrastructure values are replaced with placeholders in this public snapshot; set the env vars listed in train/env.sh
+infrastructure values are replaced with placeholders in this public snapshot; set the env vars listed in train/env.sh (SPOT_PROFILE for the spot launch)
