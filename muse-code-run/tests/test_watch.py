@@ -66,6 +66,19 @@ def muse(work):
 def log(work): return (work / "runs/watch.log").read_text()
 
 
+def log_text(work):
+    p = work / "runs/watch.log"
+    return p.read_text() if p.exists() else ""
+
+
+def wait_for(cond, timeout):
+    end = time.monotonic() + timeout
+    while time.monotonic() < end:
+        if cond(): return
+        time.sleep(0.05)
+    raise AssertionError(f"condition not met within {timeout}s")
+
+
 def test_stops_the_whole_process_group_when_spend_passes_the_limit(work, muse):
     kids = children(muse.pid)
     assert kids
@@ -119,9 +132,16 @@ def test_a_good_read_resets_the_failure_count(work, muse):
 
 def test_waits_for_the_session_id_without_counting_it_as_a_meter_failure(work, muse):
     m = meter(work, 'echo "TOTAL usd=0"')
-    run_watch(work, muse, {"METER_CMD": str(m), "WALL_LIMIT_SECS": "1"})
-    text = log(work)
-    assert "waiting for the session id" in text and "meter failed" not in text and not (work / "meter.args").exists()
+    e = dict(os.environ, WATCH_INTERVAL="0.2", KILL_GRACE_SECS="0.3", METER_CMD=str(m), WALL_LIMIT_SECS="600")
+    w = subprocess.Popen(["bash", str(work / "watch.sh"), str(muse.pid)], env=e, cwd=work)
+    try:
+        wait_for(lambda: "waiting for the session id" in log_text(work), timeout=15)
+    finally:
+        os.killpg(muse.pid, signal.SIGKILL)
+        muse.wait(timeout=10)
+        w.wait(timeout=15)
+    text = log_text(work)
+    assert "meter failed" not in text and not (work / "meter.args").exists()
 
 
 def test_returns_when_muse_is_already_gone(work):
