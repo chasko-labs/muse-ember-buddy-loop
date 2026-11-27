@@ -1,0 +1,17 @@
+{"status": 200, "prompt_tokens": 2794, "cached_tokens": 743, "completion_tokens": 1395, "reasoning_tokens": 671, "seconds": 3.163, "n_images": 8}
+{"status": 200, "prompt_tokens": 3228, "cached_tokens": 743, "completion_tokens": 1061, "reasoning_tokens": 335, "seconds": 3.924, "n_images": 8}
+{"status": 200, "prompt_tokens": 3036, "cached_tokens": 743, "completion_tokens": 1112, "reasoning_tokens": 578, "seconds": 5.139, "n_images": 8}
+{"status": 429, "prompt_tokens": null, "cached_tokens": null, "completion_tokens": null, "reasoning_tokens": null, "seconds": 0.186, "n_images": 8}
+{"status": 200, "prompt_tokens": 2548, "cached_tokens": 743, "completion_tokens": 1304, "reasoning_tokens": 772, "seconds": 2.946, "n_images": 8}
+{"status": 200, "prompt_tokens": 3262, "cached_tokens": 743, "completion_tokens": 1099, "reasoning_tokens": 384, "seconds": 2.499, "n_images": 8}
+{"status": 200, "prompt_tokens": 3154, "cached_tokens": 743, "completion_tokens": 1420, "reasoning_tokens": 696, "seconds": 3.119, "n_images": 8}
+{"status": 200, "prompt_tokens": 3336, "cached_tokens": 743, "completion_tokens": 1341, "reasoning_tokens": 617, "seconds": 2.92, "n_images": 8}
+{"status": 429, "prompt_tokens": null, "cached_tokens": null, "completion_tokens": null, "reasoning_tokens": null, "seconds": 0.197, "n_images": 8}
+{"status": 200, "prompt_tokens": 2994, "cached_tokens": 743, "completion_tokens": 1170, "reasoning_tokens": 452, "seconds": 2.443, "n_images": 8}
+{"status": 200, "prompt_tokens": 2920, "cached_tokens": 743, "completion_tokens": 1004, "reasoning_tokens": 478, "seconds": 2.223, "n_images": 8}
+{"status": 200, "prompt_tokens": 2842, "cached_tokens": 743, "completion_tokens": 1187, "reasoning_tokens": 469, "seconds": 2.678, "n_images": 8}
+{"status": 429, "prompt_tokens": null, "cached_tokens": null, "completion_tokens": null, "reasoning_tokens": null, "seconds": 0.294, "n_images": 8}
+{"status": 200, "prompt_tokens": 2470, "cached_tokens": 743, "completion_tokens": 1087, "reasoning_tokens": 369, "seconds": 2.374, "n_images": 8}
+{"status": 200, "prompt_tokens": 3074, "cached_tokens": 743, "completion_tokens": 1174, "reasoning_tokens": 456, "seconds": 2.562, "n_images": 8}
+{"status": 200, "prompt_tokens": 2782, "cached_tokens": 743, "completion_tokens": 1177, "reasoning_tokens": 459, "seconds": 2.438, "n_images": 8}
+{"status": 200, "prompt_tokens": 2110, "cached_tokens": 0, "completion_tokens": 1001, "reasoning_tokens": 459, "seconds": 2.155, "n_images": 6}

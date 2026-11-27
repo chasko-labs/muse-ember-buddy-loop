@@ -1,0 +1,4 @@
+root      muse-wonder-1.0  calls=6 input=209109 cached=103004 output=3999 reasoning=717 usd=0.5250
+pipeline-api muse-ember-1.0 calls=0 failed_attempts=0 input=0 cached=0 output=0 reasoning=0 usd=0.0000
+          same pipeline tokens priced as muse-wonder-1.0: usd=0.0000
+TOTAL usd=0.5250

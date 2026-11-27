@@ -1,0 +1,7 @@
+$ python3 scripts/00_ingest.py
+1001 source files -> 969 working images
+  ('image', 'produced') 883
+  ('raw', 'covered') 91
+  ('video', 'produced') 76
+  ('raw', 'produced') 9
+  ('heic', 'produced') 1

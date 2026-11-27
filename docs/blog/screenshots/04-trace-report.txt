@@ -1,0 +1,11 @@
+$ python3 scripts/trace_report.py run-3
+stage                calls  429s images       in     out  reason retry
+02_triage              123    32   1223   332302  172428   36812    32
+03b_score              124    34   1229   331686  172452   64310    34
+05_caption              79    32    628   172237   42331   16750    32
+06_score_checkpoints    23     0    138    89841   22322   11549     0
+05b_dataset_v4          79    32    628   162283   19196    7962    32
+word_test                6     0     18     7236    1772    1244     0
+08_reg_set              20     0    160    60160    9615    3675     0
+07_render_scenes        36     0    216   142488   45775   25699     0
+total                  490   130   4240  1298233  485891  168001   130

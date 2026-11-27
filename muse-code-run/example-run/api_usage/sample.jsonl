@@ -1,0 +1,3 @@
+{"status": 200, "prompt_tokens": 2758, "cached_tokens": 2663, "completion_tokens": 1180, "reasoning_tokens": 649, "seconds": 3.099, "n_images": 8}
+{"status": 200, "prompt_tokens": 2667, "cached_tokens": 0, "completion_tokens": 1432, "reasoning_tokens": 709, "seconds": 3.421, "n_images": 8}
+{"status": 200, "prompt_tokens": 1947, "cached_tokens": 0, "completion_tokens": 894, "reasoning_tokens": 527, "seconds": 2.664, "n_images": 4}

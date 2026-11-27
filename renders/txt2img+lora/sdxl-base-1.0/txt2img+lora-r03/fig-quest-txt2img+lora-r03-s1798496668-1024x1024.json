@@ -1,0 +1,17 @@
+{
+  "round": "LoRA Round 3 \u2014 SDXL Base 1.0, Buddy LoRA v0.2 epoch 5",
+  "scene": "fig-quest",
+  "prompt": "solo, no humans, animal focus, buddy_cat, mature cat, dark brown and black tabby and white cat, tabby markings on head, yellow-green eyes, ringed tail, standing on all fours, rocky alien ridge, starry sky, supply crate, blue beam, full body, photo, best quality, sharp focus",
+  "negative": "empty",
+  "tokens": 66,
+  "lora": "buddy-lora-sdxl-base-1.0-v0.2-000005.safetensors",
+  "lora_version": "v0.2 epoch 5",
+  "strength": 0.8,
+  "checkpoint": "sd_xl_base_1.0.safetensors",
+  "seed": 1798496668,
+  "size": "1024x1024",
+  "sampler": "euler_ancestral",
+  "scheduler": "normal",
+  "steps": 28,
+  "cfg": 5.5
+}

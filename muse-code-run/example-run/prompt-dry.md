@@ -1,0 +1,1 @@
+Dry run, change nothing in images/. Spawn exactly 2 ember-worker subagents in parallel. Task for each: run `ls images/d0.45 | head -3` and report the three names in one line. Wait for both with subagent_wait, read both results with subagent_read_result, and print each subagent's id, state and result. Do nothing else.

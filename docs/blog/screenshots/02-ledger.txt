@@ -1,0 +1,7 @@
+$ python3 scripts/ledger.py
+ledger: 1126 rows for 1001 source files
+  00_ingest     no working image             91
+  03_treat      excluded                     54
+  04_dataset    excluded                     353
+  04_dataset    in buddy-photo-v4/v5         572
+  05b_text_scan excluded                     56

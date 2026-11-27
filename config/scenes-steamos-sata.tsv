@@ -1,0 +1,10 @@
+id	pose	scene	sheet_scene
+cover	sitting upright	night cyberpunk rooftop ledge, rainy city below, magenta and cyan neon glow	night cyberpunk rooftop ledge, rain-slicked city below, neon glow in magenta and cyan, light rain haze
+fig-spawn	sitting upright	underground bunker corridor, round steel vault door, blue glowing panel, dim light	underground bunker corridor, huge round steel vault door, blue glowing panel, dim light
+fig-quest	standing on all fours	rocky alien ridge, starry sky, supply crate, blue beam	rocky alien ridge, twilight, starry sky, metal supply crate, blue light beam
+fig-boss	sitting upright	high-tech command room, glowing blue holographic table, circuit hologram	dark high-tech command room, glowing blue holographic table, circuit hologram
+fig-savepoint	sitting upright, looking ahead	moonlit forest clearing, campfire, open wooden chest	moonlit forest clearing, campfire, open wooden chest
+fig-unlock	standing on all fours	misty mountain ridge, dusk, relay terminal, glowing orange cable	misty mountain ridge, dusk, metal relay terminal, glowing orange cable
+fig-loot	loaf	torch-lit stone tomb, stone shelf, glowing gold niche	torch-lit stone tomb, stone shelf, glowing gold niche
+fig-fasttravel	sitting upright	test chamber, orange portal on the wall, blue portal on the floor	test chamber, white wall panels, glowing orange oval portal on the wall, glowing blue oval portal on the floor behind, cinematic lighting
+fig-play	curled up	cozy living room, night, brick fireplace, cardboard box, woven rug	cozy living room, night, brick fireplace, cardboard box, woven rug

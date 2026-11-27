@@ -1,0 +1,14 @@
+audit: PASS
+records: 1752 manifest: 1752 files: 16
+errors: 0
+keep d0.45: 70/876
+keep d0.45-id: 121/876
+keep total: 191/1752
+failed point 1: 101
+failed point 2: 330
+failed point 3: 1014
+failed point 4: 889
+failed point 5: 394
+failed point 6: 613
+failed point 7: 128
+non-200 attempts: 63

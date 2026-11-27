@@ -1,0 +1,19 @@
+$ python3 scripts/scene_prompts.py
+ 73 ok   illustrious-xl-v2.0  cover
+ 66 ok   sdxl-base-1.0        cover
+ 73 ok   illustrious-xl-v2.0  fig-spawn
+ 66 ok   sdxl-base-1.0        fig-spawn
+ 73 ok   illustrious-xl-v2.0  fig-quest
+ 66 ok   sdxl-base-1.0        fig-quest
+ 73 ok   illustrious-xl-v2.0  fig-boss
+ 66 ok   sdxl-base-1.0        fig-boss
+ 71 ok   illustrious-xl-v2.0  fig-savepoint
+ 64 ok   sdxl-base-1.0        fig-savepoint
+ 73 ok   illustrious-xl-v2.0  fig-unlock
+ 66 ok   sdxl-base-1.0        fig-unlock
+ 69 ok   illustrious-xl-v2.0  fig-loot
+ 62 ok   sdxl-base-1.0        fig-loot
+ 72 ok   illustrious-xl-v2.0  fig-fasttravel
+ 65 ok   sdxl-base-1.0        fig-fasttravel
+ 72 ok   illustrious-xl-v2.0  fig-play
+ 65 ok   sdxl-base-1.0        fig-play

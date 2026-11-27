@@ -1,0 +1,47 @@
+# Buddy LoRA v0.7: v0.5 (prior_loss_weight 1.0, reg set buddy-reg-illustrious-v1) with one change: dataset v6 = v5 photos
+# plus Ember-kept storybook restyles of the full-body photos (scripts/09_restyle.py), captioned `storybook illustration`
+# in place of `photo`, so the LoRA sees Buddy's markings drawn, not only photographed
+# kohya sd-scripts sdxl_train_network.py on the gpu pool host (A10G or L4, 24 GB)
+pretrained_model_name_or_path = "/opt/buddy/models/Illustrious-XL-v2.0.safetensors"
+train_data_dir = "/opt/buddy/data"
+output_dir = "/opt/buddy/out"
+logging_dir = "/opt/buddy/logs"
+output_name = "buddy-lora-illustrious-xl-v2.0-v0.7"
+save_model_as = "safetensors"
+
+network_module = "networks.lora"
+network_dim = 32
+network_alpha = 16
+network_train_unet_only = true
+cache_text_encoder_outputs = true
+
+learning_rate = 1e-4
+unet_lr = 1e-4
+optimizer_type = "AdamW8bit"
+lr_scheduler = "cosine"
+lr_warmup_steps = 150
+max_train_epochs = 6
+save_every_n_epochs = 1
+
+resolution = "1024,1024"
+enable_bucket = true
+min_bucket_reso = 640
+max_bucket_reso = 1536
+train_batch_size = 2
+caption_extension = ".txt"
+cache_latents = true
+gradient_checkpointing = true
+sdpa = true
+mixed_precision = "bf16"
+save_precision = "fp16"
+no_half_vae = true
+seed = 2026
+max_data_loader_n_workers = 1
+lowram = true
+
+sample_every_n_epochs = 1
+max_token_length = 150
+sample_prompts = "/opt/buddy/sample_prompts.txt"
+sample_sampler = "euler_a"
+reg_data_dir = "/opt/buddy/reg"
+prior_loss_weight = 1.0

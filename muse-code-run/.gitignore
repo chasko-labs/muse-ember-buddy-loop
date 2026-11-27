@@ -1,0 +1,11 @@
+images/
+reference/
+runs/
+.venv/
+*.log
+trajectory-*.json
+
+# outputs of a run in the recipe folder (the finished example lives in example-run/)
+/trajectory*.json
+/keep-muse.txt
+/SUMMARY.md

@@ -1,0 +1,17 @@
+{
+  "round": "LoRA Round 10 \u2014 Illustrious XL v2.0, Buddy LoRA v0.3 epoch 8",
+  "scene": "cover",
+  "prompt": "solo, no humans, animal focus, buddy_cat, mature cat, dark brown and black tabby and white cat, tabby markings on head, yellow-green eyes, ringed tail, sitting upright, night cyberpunk rooftop ledge, rainy city below, magenta and cyan neon glow, full body, storybook illustration, best quality, amazing quality, very aesthetic, absurdres",
+  "negative": "empty",
+  "tokens": 74,
+  "lora": "buddy-lora-illustrious-xl-v2.0-v0.3.safetensors",
+  "lora_version": "v0.3 epoch 8",
+  "strength": 0.8,
+  "checkpoint": "illustriousXL_v2.safetensors",
+  "seed": 1798496667,
+  "size": "1024x1024",
+  "sampler": "euler_ancestral",
+  "scheduler": "normal",
+  "steps": 28,
+  "cfg": 5.5
+}
