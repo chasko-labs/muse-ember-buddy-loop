@@ -87,8 +87,8 @@ def test_price_is_pinned_to_the_standard_mode_table():
 
 
 def test_muse_code_section_numbers_and_combined_total():
-    sec = "\n".join(tr.muse_code_section(2.245))
-    for want in ("| Muse Wonder (planner)", "0.587", "0.054", "0.187", "0.828", "0.106", "4.673", "1.494", "0.453", "0.525", "First attempt total", "traced by token usage only"):
+    sec = "\n".join(tr.muse_code_section(2.246))
+    for want in ("| Muse Wonder (planner)", "0.587", "0.054", "0.187", "0.828", "0.106", "0.308", "demo video live run", "4.982", "1.494", "0.453", "0.525", "First attempt total", "traced by token usage only"):
         assert want in sec, want
     assert sum(u for _, u in tr.MUSE_CODE_RUN.values()) == pytest.approx(0.8275, abs=1e-4)
     assert tr.usd3(0.1865) == "0.187"

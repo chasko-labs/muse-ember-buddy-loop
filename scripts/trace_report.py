@@ -30,6 +30,8 @@ MUSE_CODE_RUN = {"Muse Wonder (planner)": (5, 0.5867), "Muse Ember worker subage
 # muse-code-run/usage.py over each session directory (Muse Wonder planner plus Muse Ember subagents; the aborted run made only 6 Wonder calls)
 FIRST_ATTEMPT = {"dry run 1": (8, 0.4532), "dry run 2": (8, 0.3314), "dry run 3": (8, 0.1844), "full run stopped by the spend watcher": (6, 0.5250)}
 CLEAN_ROOM = (15, 0.1064)   # fresh-HOME test of the recipe: Wonder 4 calls 0.0956, Ember children 4 calls 0.0060, pipeline 7 calls 0.0048
+# the demo video live run, priced by muse-code-run/usage.py: root 0.2897, children 0.0128, pipeline 0.0053. not in the ledger (its last row is 2026-11-26)
+DEMO_LIVE_RUN = 0.3078
 MUSE_CODE_EMBER = ("Muse Ember worker subagents", "Muse Ember pipeline API calls")
 
 
@@ -96,7 +98,7 @@ def muse_code_section(ledger_usd):
     body = [[k, c, usd3(u)] for k, (c, u) in MUSE_CODE_RUN.items()] + [["Muse Code run total", sum(c for c, _ in MUSE_CODE_RUN.values()), usd3(run_usd)]]
     first_usd = sum(u for _, u in FIRST_ATTEMPT.values())
     first = [[k, c, usd3(u)] for k, (c, u) in FIRST_ATTEMPT.items()] + [["First attempt total", sum(c for c, _ in FIRST_ATTEMPT.values()), usd3(first_usd)]]
-    whole = ledger_usd + first_usd + run_usd + CLEAN_ROOM[1]
+    whole = ledger_usd + first_usd + run_usd + CLEAN_ROOM[1] + DEMO_LIVE_RUN
     return ["## Muse Code run", "",
             "The Muse Code run judged 1,752 restyle pictures with Muse Wonder as planner and 16 Muse Ember workers (`muse-code-run/`). "
             "It is traced by token usage only: the calls ran inside `muse exec`, so there is no prompt and reply ledger for them, and they are not in the totals above. "
@@ -108,7 +110,7 @@ def muse_code_section(ledger_usd):
             f"The clean-room test of the recipe (a fresh home directory, 24 pictures, {CLEAN_ROOM[0]} model calls) cost ${usd3(CLEAN_ROOM[1])}.", "",
             "## whole entry", "",
             table(["part", "cost usd"], [["ledger (Muse Ember, every run above)", usd3(ledger_usd)], ["Muse Code first attempt", usd3(first_usd)], ["Muse Code run", usd3(run_usd)],
-                                         ["clean-room test", usd3(CLEAN_ROOM[1])], ["combined total", usd3(whole)]]), "",
+                                         ["clean-room test", usd3(CLEAN_ROOM[1])], ["demo video live run", usd3(DEMO_LIVE_RUN)], ["combined total", usd3(whole)]]), "",
             f"The combined total is ${usd3(whole)}, {whole / CAP * 100:.1f}% of the $10 cap. The Model API dashboard is the bill.", ""]
 
 

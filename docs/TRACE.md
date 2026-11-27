@@ -143,9 +143,10 @@ The clean-room test of the recipe (a fresh home directory, 24 pictures, 15 model
 | Muse Code first attempt              | 1.494    |
 | Muse Code run                        | 0.828    |
 | clean-room test                      | 0.106    |
-| combined total                       | 4.674    |
+| demo video live run                  | 0.308    |
+| combined total                       | 4.982    |
 
-The combined total is $4.674, 46.7% of the $10 cap. The Model API dashboard is the bill.
+The combined total is $4.982, 49.8% of the $10 cap. The Model API dashboard is the bill.
 
 ## calls before tracing existed
 

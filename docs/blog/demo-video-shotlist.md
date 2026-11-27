@@ -86,5 +86,5 @@
 ## end card (3:00)
 
 - frame: repo url: `github.com/chasko-labs/muse-ember-buddy-loop`
-- frame: Ember calls: 1,448 traced (ledger) plus the Muse Code run. Cost: about $4.67 of $10.
+- frame: Ember calls: 1,516 traced (ledger, 68 failed attempts included) plus the Muse Code run. Cost: about $4.98 of $10.
 - frame: "Ember trains Buddy."

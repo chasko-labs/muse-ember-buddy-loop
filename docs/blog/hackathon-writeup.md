@@ -162,7 +162,7 @@ v0.7 has not improved likeness. The best epoch scores 2.75, below v0.6's 3.5 and
 | run-7          | 685       | 2      | 2,188,439     | 697,515       | 3,039,857     | 1.672     |
 | **total**      | **1,448** | **68** | **4,193,237** | **1,010,715** | **3,847,189** | **2.246** |
 
-1,448 traced Ember calls (ledger) plus the Muse Code run.
+1,516 traced Ember calls (ledger, including 68 failed attempts) plus the Muse Code run.
 
 Source: `docs/TRACE.md`, generated from `trace/canonical/ember_calls.jsonl`.
 
@@ -170,12 +170,12 @@ Source: `docs/TRACE.md`, generated from `trace/canonical/ember_calls.jsonl`.
 
 | measure                                         | usd      | share of $10 |
 | ----------------------------------------------- | -------- | ------------ |
-| Ember, all runs: ledger + Muse Code + cleanroom | 2.50     | 25.0%        |
-| Wonder: Muse Code + cleanroom                   | 0.68     | 6.8%         |
+| Ember, all runs: ledger + Muse Code + cleanroom + demo live run | 2.52     | 25.2%        |
+| Wonder: Muse Code + cleanroom + demo live run   | 0.97     | 9.7%         |
 | first Muse Code attempt (dry runs + aborted)    | 1.49     | 14.9%        |
-| **combined Meta spend**                         | **4.67** | **46.7%**    |
+| **combined Meta spend**                         | **4.98** | **49.8%**    |
 
-about $4.67 combined (docs/TRACE.md, whole entry and first-attempt table), by our token accounting; the Meta usage dashboard screenshot is the authority.
+about $4.98 combined (docs/TRACE.md, whole entry and first-attempt table), by our token accounting; the Meta usage dashboard screenshot is the authority.
 
 ## agreement between the two Ember judges
 

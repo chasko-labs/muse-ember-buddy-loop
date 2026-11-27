@@ -1,6 +1,6 @@
 # Meta Muse Ember Hackathon Submission
 
-<!-- project description block: 166 words -->
+<!-- project description block: 170 words -->
 
 ## project description
 
@@ -12,7 +12,7 @@ Muse Ember curates and judges at scale. On 2026-11-26 the cookbook pattern ran e
 
 All work is new and inside the Nov 23 to Dec 2 hackathon window.
 
-about $4.67 combined Meta spend of $10 (docs/TRACE.md, whole entry and first-attempt table), by our token accounting; the Meta usage dashboard screenshot is the authority. 1,448 traced Ember calls (ledger) plus the Muse Code run, 3.8M output tokens. The per-judgment cost is what makes the loop tractable.
+about $4.98 combined Meta spend of $10 (docs/TRACE.md, whole entry and first-attempt table), by our token accounting; the Meta usage dashboard screenshot is the authority. 1,516 traced Ember calls (ledger, including 68 failed attempts) plus the Muse Code run, 3.8M output tokens. The per-judgment cost is what makes the loop tractable.
 
 ## submission checklist
 
