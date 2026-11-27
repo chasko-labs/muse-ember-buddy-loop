@@ -81,7 +81,7 @@ def test_v06_default_survives_env_sh_and_an_override_wins():
     env = {k: v for k, v in os.environ.items() if k not in ("GPU_PROFILE", "GPU_REGION", "DATA_PROFILE")}
     r = subprocess.run(["bash", "-c", probe], cwd=ROOT, capture_output=True, text=True, env=env)
     assert r.returncode != 0 and "set GPU_PROFILE" in r.stderr, r.stderr
-    env = {**env, "GPU_PROFILE": "example-gpu", "DATA_PROFILE": "example-data"}
+    env = {**env, "GPU_PROFILE": "example-gpu", "DATA_PROFILE": "example-data", "SPOT_PROFILE": "example-gpu"}
     r = subprocess.run(["bash", "-c", probe], cwd=ROOT, capture_output=True, text=True, env=env)
     assert r.stdout.split() == ["example-gpu", "us-west-2"], r.stderr
 
