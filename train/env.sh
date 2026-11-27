@@ -4,8 +4,8 @@
 # GPU_PROFILE=${GPU_PROFILE} (<account-id>), or pass INSTANCE_ID to reuse a running host in either account
 GPU_PROFILE="${GPU_PROFILE:?set GPU_PROFILE}"
 GPU_REGION="${GPU_REGION:-us-west-2}"
-# spot launch profile (train/gpu_spot.py, jitsi-only account): placeholder in this public snapshot
-SPOT_PROFILE="${SPOT_PROFILE:?set SPOT_PROFILE}"
+# spot launch profile (train/gpu_spot.py, jitsi-only account): run_v07.sh requires it only when it launches a spot host
+SPOT_PROFILE="${SPOT_PROFILE:-}"
 DATA_PROFILE="${DATA_PROFILE:?set DATA_PROFILE}"
 DATA_REGION="${DATA_REGION:-us-east-1}"
 DATA_BUCKET="${DATA_BUCKET:-${BUCKET}}"
