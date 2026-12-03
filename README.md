@@ -99,7 +99,7 @@ None of these LoRAs is locked. SDXL v0.2 comes closest to Buddy, and v0.5 is the
 
 ## where it ran
 
-Training and rendering ran on rented AWS GPUs, and getting one took some patience. From here on, launches use spot instances, and `train/gpu_spot.py` logs every attempt to [docs/gpu-launch-log.tsv](docs/gpu-launch-log.tsv): price, capacity, seconds until the instance is running, and seconds until AWS Systems Manager (SSM) can run commands on it. Here is how 2026-11-25 went:
+Training and rendering ran on rented AWS GPUs. From here on, launches use spot instances, and `train/gpu_spot.py` logs every attempt to `docs/gpu-launch-log.tsv`: price, capacity, seconds until the instance is running, and seconds until AWS Systems Manager (SSM) can run commands on it. That file names hosts, so it is not published; the [launch columns without hosts](docs/blog/screenshots/06-launch-log.txt) are. Here is how 2026-11-25 went:
 
 - **On-demand:** the g6.xlarge GPU instance was sold out in both subnets.
 - **Spot:** the first sweep found nothing available anywhere. Three minutes later, a g5.xlarge spot instance opened up in us-west-2b at $0.87 an hour, against $1.006 on-demand. It was running in 12 seconds and taking commands through SSM 23 seconds after launch.
