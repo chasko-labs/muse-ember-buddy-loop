@@ -4,7 +4,7 @@
   docs/blog/images/*.jpg        figures: per-track checkpoint progression, word test grid, reg set, lettering, text scan
   docs/blog/README.md           index with one line per asset
 every image comes from exif-free crops or renders. usage: python3 scripts/blog_assets.py"""
-import ast, glob, json, os, re, subprocess, collections as C
+import ast, csv, glob, json, os, re, subprocess, collections as C
 from PIL import ImageDraw, ImageFont
 from common import *
 
@@ -16,12 +16,8 @@ NAVY, ORANGE, WHITE, GREY = "#00002a", "#ff9900", "#ffffff", "#9a9ab0"
 index = []
 
 
-def terminal(name, cmd, title, env=None):
-    """run a read-only command, render prompt + output as a terminal window png, keep the raw text beside it"""
-    e = dict(os.environ, **(env or {}))
-    out = subprocess.run(cmd, shell=True, cwd=ROOT, capture_output=True, text=True, env=e)
-    text = "\n".join(l for l in (out.stdout + out.stderr).splitlines() if "[transformers]" not in l and "Deprecation" not in l)
-    lines = [f"$ {cmd.replace('.venv/bin/python', 'python3')}"] + text.splitlines()
+def terminal_lines(name, lines, title):
+    """render prompt + output lines as a terminal window png, and keep the raw text beside it"""
     lines = [l[:150] for l in lines][:60]
     f = ImageFont.truetype(MONO, 15); lh = 20; w = 40 + 9 * max(len(l) for l in lines); h = 50 + lh * len(lines) + 20
     im = Image.new("RGB", (max(w, 600), h), "#11111b"); d = ImageDraw.Draw(im)
@@ -31,6 +27,25 @@ def terminal(name, cmd, title, env=None):
     for i, l in enumerate(lines): d.text((16, 44 + i * lh), l, fill=ORANGE if i == 0 else "#d6d6e6", font=f)
     im.save(SHOT / f"{name}.png"); (SHOT / f"{name}.txt").write_text("\n".join(lines) + "\n")
     index.append((f"screenshots/{name}.png", title))
+
+
+def terminal(name, cmd, title, env=None):
+    """run a read-only command, render prompt + output as a terminal window png, keep the raw text beside it"""
+    e = dict(os.environ, **(env or {}))
+    out = subprocess.run(cmd, shell=True, cwd=ROOT, capture_output=True, text=True, env=e)
+    text = "\n".join(l for l in (out.stdout + out.stderr).splitlines() if "[transformers]" not in l and "Deprecation" not in l)
+    terminal_lines(name, [f"$ {cmd.replace('.venv/bin/python', 'python3')}"] + text.splitlines(), title)
+
+
+def tsv_terminal(name, path, fields, title, cmd):
+    """render selected 1-based tsv columns as an aligned terminal table, so columns that name hosts never reach the image"""
+    rows = list(csv.reader(open(path), delimiter="\t"))
+    rows = [[r[i - 1] if i - 1 < len(r) else "" for i in fields] for r in rows]
+    widths = [min(24, max(len(r[i]) for r in rows)) for i in range(len(fields))]
+    lines = [cmd]
+    for r in rows:
+        lines.append("  ".join(c[:widths[i]].ljust(widths[i]) for i, c in enumerate(r)).rstrip())
+    terminal_lines(name, lines, title)
 
 
 def excerpt(name, path, symbols, title, lang="python"):
@@ -52,6 +67,41 @@ def strip(name, files, labels, title, sub, tw=300):
         im = Image.open(f).convert("RGB"); im.thumbnail((tw - 6, tw - 6)); sheet.paste(im, (i * tw + 3, 70))
         d.text((i * tw + 8, tw + 76), lab, fill=ORANGE, font=ImageFont.truetype(BOLD, 14))
     sheet.save(IMG / f"{name}.jpg", quality=84); index.append((f"images/{name}.jpg", title))
+
+
+def cards(name, labels, title, sub):
+    """a figure of text only, for a scan whose source photos are private"""
+    W, H = 1500, 410
+    im = Image.new("RGB", (W, H), NAVY); d = ImageDraw.Draw(im)
+    d.text((20, 14), title, fill=WHITE, font=ImageFont.truetype(BOLD, 26))
+    d.text((20, 50), sub, fill=GREY, font=ImageFont.truetype(BOLD, 17))
+    y = 100
+    for i, lab in enumerate(labels, 1):
+        d.text((28, y), f"{i:02d}", fill=ORANGE, font=ImageFont.truetype(BOLD, 20))
+        d.text((80, y), lab, fill=WHITE, font=ImageFont.truetype(MONO, 20))
+        y += 48
+    d.text((20, H - 34), "real scan descriptions; the source photos and their file names stay private", fill=GREY, font=ImageFont.truetype(BOLD, 15))
+    im.save(IMG / f"{name}.jpg", quality=88); index.append((f"images/{name}.jpg", title))
+
+
+def score_cards(track, label):
+    """per-epoch score summary from scores.json, with no render file names"""
+    ck = DATA / "checkpoints" / track
+    if not (ck / "scores.json").exists(): return
+    scores = json.load(open(ck / "scores.json"))
+    lines = []
+    for epoch in sorted(scores, key=int):
+        v = scores[epoch]
+        lines.append(f"epoch {epoch:>3}   renders {len(v.get('renders', [])):2d}   mean {v.get('mean', 0):.2f}   min {v.get('min', '-')}")
+    W, H = 1100, 120 + 44 * len(lines)
+    im = Image.new("RGB", (W, H), NAVY); d = ImageDraw.Draw(im)
+    d.text((20, 14), f"Ember checkpoint scores: {label}", fill=WHITE, font=ImageFont.truetype(BOLD, 26))
+    d.text((20, 50), "every epoch, 4 fixed prompts; score = scorecard points out of 7", fill=GREY, font=ImageFont.truetype(BOLD, 17))
+    y = 100
+    for line in lines:
+        d.text((28, y), line, fill=WHITE, font=ImageFont.truetype(MONO, 20))
+        y += 44
+    im.save(SHOT / f"07-scores-{track}.png"); index.append((f"screenshots/07-scores-{track}.png", f"Ember checkpoint scores: {label}"))
 
 
 def progression(track, label):
@@ -83,11 +133,13 @@ if __name__ == "__main__":
     terminal("03-check-trace", f"{py} scripts/check_trace.py run-3 02_triage 03b_score", "every Ember-judged photo traces to a call that names it")
     terminal("04-trace-report", f"{py} scripts/trace_report.py run-3", "run 3 Ember calls, images and tokens per stage")
     terminal("05-scene-tokens", f"{py} scripts/scene_prompts.py", "every scene prompt CLIP-counted before rendering, limit 75")
-    terminal("06-launch-log", "column -t -s $'\\t' docs/gpu-launch-log.tsv | cut -c1-150", "gpu launch log: on-demand and spot attempts")
+    tsv_terminal("06-launch-log", ROOT / "docs/gpu-launch-log.tsv", list(range(1, 11)),
+                 "gpu launch log: on-demand and spot attempts (instance and note columns omitted)",
+                 "$ cut -f1-10 docs/gpu-launch-log.tsv")
     for tr, lab in (("buddy-lora-illustrious-xl-v2.0-v0.3", "Buddy LoRA v0.3, Illustrious"), ("buddy-lora-sdxl-base-1.0-v0.2", "Buddy LoRA v0.2, SDXL Base"),
                     ("buddy-lora-illustrious-xl-v2.0-v0.4", "Buddy LoRA v0.4, Illustrious (stopped)"), ("buddy-lora-illustrious-xl-v2.0-v0.5", "Buddy LoRA v0.5, Illustrious")):
         if (DATA / "checkpoints" / tr / "scores.json").exists():
-            terminal(f"07-scores-{tr}", f"{py} scripts/06_score_checkpoints.py", f"Ember checkpoint scores: {lab}", env={"NO_PULL": "1", "TRACK": tr})
+            score_cards(tr, lab)
             progression(tr, lab)
     excerpt("ember-client", "scripts/common.py", {"ember", "ember_json", "trace", "write_trace", "parse_json"}, "the Ember client: every call traced, bad JSON asked again once")
     excerpt("triage-prompt", "scripts/02_triage.py", {"PROMPT", "run"}, "triage: 8 photos per Ember request, 2 reference crops first")
@@ -105,8 +157,11 @@ if __name__ == "__main__":
     let = sorted(glob.glob(str(DATA / "checkpoints/buddy-lora-illustrious-xl-v2.0-v0.4/samples/*e000001*.png")))
     strip("lettering", let, ["signature"] * len(let), "the trigger word as a signature: Buddy LoRA v0.4, epoch 1", "on Illustrious, buddy_cat reads as an artist handle; v0.5 switched to the rare token ohwx")
     tx = json.load(open(DATA / "manifest/text_in_image.json")) if (DATA / "manifest/text_in_image.json").exists() else {}
-    txf = [DATA / "treated" / f"{k}.jpg" for k in list(tx)[:5]]
-    strip("text-scan", txf, [tx[k][:34] for k in list(tx)[:5]], "Ember's text scan: 56 dataset photos carried text", "logos, jerseys and screens taught the model to paint letters; dataset v4 drops them")
+    seen = []
+    for value in tx.values():
+        if value not in seen: seen.append(value)
+        if len(seen) == 5: break
+    cards("text-scan", seen, "Ember's text scan: 56 dataset photos carried text", "logos, jerseys and screens taught the model to paint letters; dataset v4 drops them")
     for m in ("sdxl-base-1.0", "illustrious-xl-v2.0"):
         p = ROOT / f"docs/img/scenes-{m}-picks.jpg"
         if p.exists(): index.append((f"../img/scenes-{m}-picks.jpg", f"scene picks, {m}"))

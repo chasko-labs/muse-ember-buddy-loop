@@ -1,0 +1,60 @@
+$ cut -f1-10 docs/gpu-launch-log.tsv
+ts                    market     type        az          outcome      error                     secs_to_running  secs_to_ssm  spot_price  on_demand_pr
+2026-11-25T14:21:42Z  on-demand  g6.xlarge   us-west-2a  no-capacity                                                                      0.8048
+2026-11-25T14:21:43Z  on-demand  g5.xlarge   us-west-2a  running                                                                          1.006
+2026-11-25T14:21:43Z  on-demand  g6.xlarge   us-west-2b  no-capacity                                                                      0.8048
+2026-11-25T14:21:44Z  on-demand  g5.xlarge   us-west-2b  no-capacity                                                                      1.006
+2026-11-25T14:21:44Z  on-demand  g5.2xlarge  us-west-2b  running                                                                          1.212
+2026-11-25T14:21:45Z  on-demand  g6.xlarge   us-west-2a  no-capacity                                                                      0.8048
+2026-11-25T14:21:45Z  on-demand  g5.xlarge   us-west-2a  running                                                                          1.006
+2026-11-25T14:21:51Z  spot       g6.xlarge   us-west-2a  no launch    InsufficientInstanceCapa                                0.418       0.8048
+2026-11-25T14:21:54Z  spot       g5.xlarge   us-west-2a  no launch    InsufficientInstanceCapa                                0.5564      1.006
+2026-11-25T14:21:58Z  spot       g6.xlarge   us-west-2b  no launch    InsufficientInstanceCapa                                0.7359      0.8048
+2026-11-25T14:22:01Z  spot       g6.2xlarge  us-west-2b  no launch    InsufficientInstanceCapa                                0.7887      0.9776
+2026-11-25T14:22:05Z  spot       g5.2xlarge  us-west-2b  no launch    InsufficientInstanceCapa                                0.8023      1.212
+2026-11-25T14:22:08Z  spot       g5.xlarge   us-west-2b  no launch    InsufficientInstanceCapa                                0.8708      1.006
+2026-11-25T14:22:12Z  spot       g6.2xlarge  us-west-2a  no launch    InsufficientInstanceCapa                                0.9249      0.9776
+2026-11-25T14:22:15Z  spot       g5.2xlarge  us-west-2a  no launch    InsufficientInstanceCapa                                0.9835      1.212
+2026-11-25T14:24:31Z  spot       g6.xlarge   us-west-2a  no launch    InsufficientInstanceCapa                                0.418       0.8048
+2026-11-25T14:24:34Z  spot       g5.xlarge   us-west-2a  no launch    InsufficientInstanceCapa                                0.5564      1.006
+2026-11-25T14:24:38Z  spot       g6.xlarge   us-west-2b  no launch    InsufficientInstanceCapa                                0.7359      0.8048
+2026-11-25T14:24:41Z  spot       g6.2xlarge  us-west-2b  no launch    InsufficientInstanceCapa                                0.7887      0.9776
+2026-11-25T14:24:45Z  spot       g5.2xlarge  us-west-2b  no launch    InsufficientInstanceCapa                                0.8023      1.212
+2026-11-25T14:25:07Z  spot       g5.xlarge   us-west-2b  running                                12               23           0.8708      1.006
+2026-11-25T14:25:07Z  spot                               waited
+2026-11-25T16:36:26Z  spot       g5.xlarge   us-west-2b  terminated                                                           0.8708      1.006
+2026-11-25T18:06:29Z  on-demand  g5.2xlarge  us-west-2b  stopped                                                                          1.212
+2026-11-25T19:26:24Z  spot       g6.xlarge   us-west-2a  no launch    InsufficientInstanceCapa                                0.4151      0.8048
+2026-11-25T19:26:36Z  spot       g5.xlarge   us-west-2a  no launch    InsufficientInstanceCapa                                0.559       1.006
+2026-11-25T19:26:47Z  spot       g6.xlarge   us-west-2b  no launch    InsufficientInstanceCapa                                0.7397      0.8048
+2026-11-25T19:26:59Z  spot       g6.2xlarge  us-west-2b  no launch    InsufficientInstanceCapa                                0.7895      0.9776
+2026-11-25T19:27:12Z  spot       g5.2xlarge  us-west-2b  no launch    InsufficientInstanceCapa                                0.8208      1.212
+2026-11-25T19:27:23Z  spot       g5.xlarge   us-west-2b  no launch    InsufficientInstanceCapa                                0.8713      1.006
+2026-11-25T19:27:33Z  spot       g6.2xlarge  us-west-2a  no launch    InsufficientInstanceCapa                                0.9249      0.9776
+2026-11-25T19:27:46Z  spot       g5.2xlarge  us-west-2a  no launch    InsufficientInstanceCapa                                0.999       1.212
+2026-11-25T19:33:02Z  spot       g6.xlarge   us-west-2a  no launch    InsufficientInstanceCapa                                0.4151      0.8048
+2026-11-25T19:33:15Z  spot       g5.xlarge   us-west-2a  no launch    InsufficientInstanceCapa                                0.559       1.006
+2026-11-25T19:33:24Z  spot       g6.xlarge   us-west-2b  no launch    InsufficientInstanceCapa                                0.7397      0.8048
+2026-11-25T19:33:33Z  spot       g6.2xlarge  us-west-2b  no launch    InsufficientInstanceCapa                                0.7895      0.9776
+2026-11-25T19:33:42Z  spot       g5.2xlarge  us-west-2b  no launch    InsufficientInstanceCapa                                0.8208      1.212
+2026-11-25T19:33:54Z  spot       g5.xlarge   us-west-2b  no launch    InsufficientInstanceCapa                                0.8713      1.006
+2026-11-25T19:34:02Z  spot       g6.2xlarge  us-west-2a  no launch    InsufficientInstanceCapa                                0.9249      0.9776
+2026-11-25T19:34:14Z  spot       g5.2xlarge  us-west-2a  no launch    InsufficientInstanceCapa                                0.999       1.212
+2026-11-25T19:39:25Z  spot       g6.xlarge   us-west-2a  no launch    InsufficientInstanceCapa                                0.4151      0.8048
+2026-11-25T19:39:33Z  spot       g5.xlarge   us-west-2a  no launch    InsufficientInstanceCapa                                0.559       1.006
+2026-11-25T19:39:42Z  spot       g6.xlarge   us-west-2b  no launch    InsufficientInstanceCapa                                0.7397      0.8048
+2026-11-25T19:39:55Z  spot       g6.2xlarge  us-west-2b  no launch    InsufficientInstanceCapa                                0.7895      0.9776
+2026-11-25T19:40:16Z  spot       g5.2xlarge  us-west-2b  running                                10               20           0.8208      1.212
+2026-11-25T19:40:16Z  spot                               waited
+2026-11-25T22:17:54Z  spot                               terminated
+2026-11-25T22:30:22Z  spot       g5.xlarge   us-west-2c  no launch    InsufficientInstanceCapa                                0.5324      1.006
+2026-11-25T22:30:31Z  spot       g6.xlarge   us-west-2c  no launch    InsufficientInstanceCapa                                0.7217      0.8048
+2026-11-25T22:30:51Z  spot       g6.2xlarge  us-west-2c  no launch    InsufficientInstanceCapa                                0.7571      0.9776
+2026-11-25T22:31:19Z  spot       g5.2xlarge  us-west-2c  running                                12               27           1.0285      1.212
+2026-11-25T22:31:23Z  spot                               terminated
+2026-11-25T23:11:09Z  spot       g6.xlarge   us-west-2a  no launch    InsufficientInstanceCapa                                0.4126      0.8048
+2026-11-25T23:11:20Z  spot       g5.xlarge   us-west-2c  no launch    InsufficientInstanceCapa                                0.5324      1.006
+2026-11-25T23:11:34Z  spot       g5.xlarge   us-west-2a  no launch    InsufficientInstanceCapa                                0.5684      1.006
+2026-11-25T23:12:01Z  spot       g6.xlarge   us-west-2c  running                                12               28           0.7217      0.8048
+2026-11-25T23:12:01Z  spot                               waited
+2026-11-28T15:11:01Z  spot       g6.xlarge   us-west-2a  no launch    InsufficientInstanceCapa                                0.4233      0.8048
