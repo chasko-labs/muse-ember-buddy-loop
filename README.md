@@ -140,3 +140,13 @@ The scans always check for host paths, account-number-shaped digits, key shapes 
 Phone photos carry GPS in their exif. Original photos never leave the machine and are never committed. Everything in `docs/` is built from exif-free crops and renders, and `scripts/archive.sh` refuses to upload any image that still has exif.
 
 infrastructure values are replaced with placeholders in this public snapshot; set the env vars listed in train/env.sh (SPOT_PROFILE for the spot launch)
+
+## the happy ending
+
+![Buddy faces the gatekeeper](docs/img/victory-boss-gk-7.jpg)
+
+the boss scene: a faceless machine sentinel rises from the console, and one cat stands in front of it. generated on muse-image-1.0 from one cleaned reference and the documented backplate, with no compositing. eight scenes, one cat, no collars, no text, no second animals.
+
+![the eight scenes](docs/img/victory-scenes.jpg)
+
+the pipeline made him consistent. the fleet made the set.
