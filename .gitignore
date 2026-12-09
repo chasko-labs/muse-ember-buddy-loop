@@ -8,3 +8,4 @@ __pycache__/
 
 # raw per-clone ledger: holds camera-roll names, stays local. the published ledger is trace/canonical/ (see docs/TRACE.md)
 trace/ember_calls.jsonl
+.scratch/
