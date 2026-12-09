@@ -1,5 +1,7 @@
 # Ember trains Buddy
 
+Contributor rules and the command list: [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ![Nine article scenes drawn with Buddy LoRA v0.5 on Illustrious XL v2.0, scored by Ember](docs/img/scenes-illustrious-xl-v2.0-picks.jpg)
 
 Buddy is my cat, and he's 13. Ask an image model for him twice and you get two different cats. This repo turns his camera roll, all 1001 files of it, into LoRAs that draw the same cat every time: one drawn on Illustrious XL v2.0 and one photographic on SDXL Base 1.0. Muse Ember does all the repeated work:
