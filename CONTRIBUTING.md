@@ -77,7 +77,7 @@ the same in every repo, for people and agents:
 
 ## commands for this repo
 
-- deploy script (run only when the task says deploy): `scripts/install_lora.sh` (scripts/install_lora.sh)
+- script that may change a live system (run it only when the task asks for that change): `scripts/install_lora.sh` (scripts/install_lora.sh)
 - setup or build, documented in the README: `python3 -m venv .venv && .venv/bin/pip install pillow opencv-python-headless imagehash numpy safetensors rawpy pillow-heif transformers boto3` (README.md:118)
 - setup or build, documented in the README: `python3 scripts/00_ingest.py && python3 scripts/01_inventory.py` (README.md:121)
 - setup or build, documented in the README: `python3 scripts/02_triage.py --workers 8` (README.md:122)
@@ -85,8 +85,8 @@ the same in every repo, for people and agents:
 - setup or build, documented in the README: `python3 scripts/04_build_dataset.py buddy-photo-v3 && python3 scripts/05_caption.py buddy-photo-v3 && python3 scripts/05b_dataset_v4.py` (README.md:124)
 - documented in the README: `python3 scripts/check_trace.py "$RUN_ID" && python3 scripts/ledger.py` (README.md:125)
 - documented in the README, run it when the task needs it: `git config core.hooksPath scripts/hooks` (README.md:135)
-- python tests: `python3 -m pytest -q tests`
-- python tests: `python3 -m pytest -q muse-code-run/tests`
+- python tests, the usual command for the tests/ directory: `python3 -m pytest -q tests` (tests)
+- python tests, the usual command for the muse-code-run/tests/ directory: `python3 -m pytest -q muse-code-run/tests` (muse-code-run/tests)
 - the README and other docs in this repo may name more commands than this list. read the section that matches the task before running one
 - where this repo's README, AGENTS.md or other docs set a stricter rule (a human approval before merge, a release step, a protected file), that rule wins over this file
 
