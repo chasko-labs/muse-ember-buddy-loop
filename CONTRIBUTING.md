@@ -82,7 +82,7 @@ the same in every repo, for people and agents:
 - setup or build, documented in the README: `python3 scripts/00_ingest.py && python3 scripts/01_inventory.py` (README.md:121)
 - setup or build, documented in the README: `python3 scripts/02_triage.py --workers 8` (README.md:122)
 - setup or build, documented in the README: `python3 scripts/03_treat.py && python3 scripts/03b_score.py && python3 scripts/03c_lift.py && python3 scripts/03b_score.py` (README.md:123)
-- setup or build, documented in the README: `python3 scripts/04_build_dataset.py buddy-photo-v3 && python3 scripts/05_caption.py buddy-photo-v3 && python3 scripts/05b_dataset_v4.py` (README.md:124)
+- deletes files when it runs, documented in the README; read it before you run it: `python3 scripts/04_build_dataset.py buddy-photo-v3 && python3 scripts/05_caption.py buddy-photo-v3 && python3 scripts/05b_dataset_v4.py` (README.md:124)
 - documented in the README: `python3 scripts/check_trace.py "$RUN_ID" && python3 scripts/ledger.py` (README.md:125)
 - documented in the README, run it when the task needs it: `git config core.hooksPath scripts/hooks` (README.md:135)
 - python tests, the usual command for the tests/ directory: `python3 -m pytest -q tests`
